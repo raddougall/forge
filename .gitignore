@@ -17,3 +17,14 @@ ralph.log
 scripts/clickup/.env.clickup
 
 runtime-feedback/
+
+# Forge and legacy launcher state
+scripts/forge/.env.forge.local
+scripts/jarvis/.env.jarvis.local
+.forge/
+.jarvis/
+forge.log
+.forge-iteration-prompt.*
+.forge-capability-prompt.*
+.forge-capability-last.*
+.forge-capability-stream.*

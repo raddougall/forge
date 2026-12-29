@@ -2,7 +2,7 @@
 
 This folder contains shared helper scripts to keep ClickUp story tasks and local `prd.json` in sync.
 
-Recommended usage: run the project-local wrappers created by `scripts/install-project-launcher.sh` (for example `./scripts/clickup/sync_clickup_to_prd.sh`, `./scripts/clickup/sync_prd_to_clickup.sh`, and `./scripts/clickup/sync_jarvis_directives_to_clickup.sh` from your project root).
+Recommended usage: run the project-local wrappers created by `scripts/install-project-launcher.sh` (for example `./scripts/clickup/sync_clickup_to_prd.sh`, `./scripts/clickup/sync_prd_to_clickup.sh`, and `./scripts/clickup/sync_forge_directives_to_clickup.sh` from your project root).
 
 ## 1) Get an OAuth access token (if you are using OAuth app credentials)
 
@@ -90,7 +90,7 @@ The sync script:
 - Updates existing tasks matching the `[US-xxx]` prefix
 
 Use `CLICKUP_STATUS_TODO` if your ready-to-work status has a different label.
-For branch-based workflows, keep `JARVIS_CLICKUP_AUTO_DEPLOY_ON_MAIN=0` so `passes=true` maps to `done` on main and `testing` on non-main by default. To keep main in verification, set `JARVIS_CLICKUP_MAIN_COMPLETION_STATUS=testing`. Enable main-only deploy transitions with `JARVIS_CLICKUP_AUTO_DEPLOY_ON_MAIN=1` when desired.
+For branch-based workflows, keep `FORGE_CLICKUP_AUTO_DEPLOY_ON_MAIN=0` so `passes=true` maps to `done` on main and `testing` on non-main by default. To keep main in verification, set `FORGE_CLICKUP_MAIN_COMPLETION_STATUS=testing`. Enable main-only deploy transitions with `FORGE_CLICKUP_AUTO_DEPLOY_ON_MAIN=1` when desired.
 
 Example:
 
@@ -106,9 +106,9 @@ Recommended list convention:
 - `backlog` = future ideas only
 - `to do` = planned/approved tasks ready for execution
 
-## Task Update Conventions (Jarvis Runs)
+## Task Update Conventions (Forge Runs)
 
-For each story, post task activity comments during execution (`start`, `progress`, `testing`), prefixed with a `Jarvis/Codex` label. Jarvis/Codex should post these directly (do not ask the user to copy/paste updates).
+For each story, post task activity comments during execution (`start`, `progress`, `testing`), prefixed with a `Forge/Codex` label. Forge/Codex should post these directly (do not ask the user to copy/paste updates).
 
 Completion comment must include:
 
@@ -125,14 +125,14 @@ For traceability:
 - use ClickUp task type `bug` for bug reports/fixes, not generic story/task type
 - keep final ClickUp completion note aligned with the same implementation/test summary shared in terminal output
 
-## 4) Sync Jarvis directives overview into ClickUp
+## 4) Sync Forge directives overview into ClickUp
 
 Use this to maintain a human-readable directives reference doc in ClickUp.
 
 ```bash
 CLICKUP_TOKEN=... \
 CLICKUP_LIST_ID=456 \
-./scripts/clickup/sync_jarvis_directives_to_clickup.sh
+./scripts/clickup/sync_forge_directives_to_clickup.sh
 ```
 
 Optional variables:
@@ -140,7 +140,7 @@ Optional variables:
 - `CLICKUP_DIRECTIVES_DOC_URL` (recommended; parse workspace/doc id automatically)
 - or `CLICKUP_WORKSPACE_ID` + `CLICKUP_DIRECTIVES_DOC_ID`
 - `CLICKUP_DIRECTIVES_PAGE_ID` (optional; auto-selects first page if omitted)
-- `CLICKUP_DIRECTIVES_SOURCE_FILE` (default: `./docs/jarvis-directives-overview.md`, fallback to Jarvis master docs file)
+- `CLICKUP_DIRECTIVES_SOURCE_FILE` (default: `./docs/forge-directives-overview.md`, fallback to Forge master docs file)
 
 Per-project setup note:
 

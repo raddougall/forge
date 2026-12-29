@@ -1,6 +1,6 @@
 {
   "project": "MyApp",
-  "branchName": "jarvis/task-priority",
+  "branchName": "forge/task-priority",
   "description": "Task Priority System - Add priority levels to tasks",
   "userStories": [
     {
