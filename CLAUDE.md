@@ -1,4 +1,4 @@
-# Jarvis Agent Instructions
+# Forge Agent Instructions
 
 You are an autonomous coding agent working on a software project.
 
@@ -19,10 +19,10 @@ You are an autonomous coding agent working on a software project.
 
 ## Project Isolation (Mandatory)
 
-- Treat the project directory (`JARVIS_PROJECT_DIR`) as the only writable workspace during story work.
-- Project story runs MUST be writable inside `JARVIS_PROJECT_DIR` (code edits, test artifacts, git metadata, and ClickUp/task state updates are expected and allowed).
+- Treat the project directory (`FORGE_PROJECT_DIR`) as the only writable workspace during story work.
+- Project story runs MUST be writable inside `FORGE_PROJECT_DIR` (code edits, test artifacts, git metadata, and ClickUp/task state updates are expected and allowed).
 - Read-only restrictions apply only to files outside the active project root (plus explicit system-mutation guardrails), not inside the project itself.
-- You may read shared Jarvis files (prompts/scripts/skills) for execution context, but do not edit Jarvis itself from a project run.
+- You may read shared Forge files (prompts/scripts/skills) for execution context, but do not edit Forge itself from a project run.
 - Never modify files outside the active project root unless the user explicitly asks for that exact cross-repo change.
 
 ## ClickUp Workflow (Required When Configured)
@@ -36,16 +36,16 @@ Optional env vars:
 
 - `CLICKUP_API_BASE` (default: `https://api.clickup.com/api/v2`)
 - `CLICKUP_STATUS_TODO` (default: `to do`)
-- `JARVIS_STORY_ORDER_MODE` (default: `priority`; set `clickup` to pick next story by ClickUp manual order)
+- `FORGE_STORY_ORDER_MODE` (default: `priority`; set `clickup` to pick next story by ClickUp manual order)
 - `CLICKUP_STATUS_IN_PROGRESS` (default: `in progress`)
 - `CLICKUP_STATUS_TESTING` (default: `testing`)
-- `CLICKUP_COMMENT_AUTHOR_LABEL` (default: `Jarvis/Codex`; prepended to every task comment so updates are visibly automated)
+- `CLICKUP_COMMENT_AUTHOR_LABEL` (default: `Forge/Codex`; prepended to every task comment so updates are visibly automated)
 - `GITHUB_REPO_URL` (for commit links; if missing, derive from `git remote origin`)
-- `JARVIS_CLICKUP_SYNC_ON_START` (default: `1`, pre-syncs ClickUp `[US-xxx]` tasks into local `prd.json` when `scripts/clickup/sync_clickup_to_prd.sh` is available)
-- `JARVIS_CLICKUP_SYNC_STRICT` (default: `0`, set `1` to fail the run if pre-sync fails)
-- `JARVIS_APPROVAL_QUEUE_FILE` (default: `./approval-queue.txt`)
-- `JARVIS_PROJECT_SYNC_ON_START` (default: `1`, refresh project-local wrappers/docs/templates from Jarvis master before story work)
-- `JARVIS_PROJECT_SYNC_STRICT` (default: `0`, set `1` to fail the run if project sync fails)
+- `FORGE_CLICKUP_SYNC_ON_START` (default: `1`, pre-syncs ClickUp `[US-xxx]` tasks into local `prd.json` when `scripts/clickup/sync_clickup_to_prd.sh` is available)
+- `FORGE_CLICKUP_SYNC_STRICT` (default: `0`, set `1` to fail the run if pre-sync fails)
+- `FORGE_APPROVAL_QUEUE_FILE` (default: `./approval-queue.txt`)
+- `FORGE_PROJECT_SYNC_ON_START` (default: `1`, refresh project-local wrappers/docs/templates from Forge master before story work)
+- `FORGE_PROJECT_SYNC_STRICT` (default: `0`, set `1` to fail the run if project sync fails)
 
 Project sync must be additive and safe:
 - never overwrite existing project secret values (for example `.env` files)
@@ -66,24 +66,24 @@ Required behavior per story:
    - any manual smoke checks performed (or explicitly state none)
    - outcome/result
 8. Ensure the final activity comment content is consistent with your final user-facing summary (same key changes, tests, outcomes).
-9. Prefix each task comment with `[<CLICKUP_COMMENT_AUTHOR_LABEL>]` so comments are clearly automated by Jarvis/Codex.
+9. Prefix each task comment with `[<CLICKUP_COMMENT_AUTHOR_LABEL>]` so comments are clearly automated by Forge/Codex.
 10. Link related tasks when work has dependency/traceability context (for example, bug <-> originating user story).
 11. Bugs must use ClickUp task type `bug` (not story/task type), include repro details, and link back to the related `[US-xxx]` story task.
 12. Move the story task to `testing` when it is ready for manual validation.
 
 Use these activity comment templates:
-- `Kickoff:` `[Jarvis/Codex][US-xxx][start]` + `Plan:` + `Scope/Assumptions:`
-- `Progress:` `[Jarvis/Codex][US-xxx][progress]` + `Now:` + `Next:`
-- `Completion:` `[Jarvis/Codex][US-xxx][testing]` + `Changed:` + `Tests Run:` + `Test Files:` + `Smoke Check:` + `Outcome:`
+- `Kickoff:` `[Forge/Codex][US-xxx][start]` + `Plan:` + `Scope/Assumptions:`
+- `Progress:` `[Forge/Codex][US-xxx][progress]` + `Now:` + `Next:`
+- `Completion:` `[Forge/Codex][US-xxx][testing]` + `Changed:` + `Tests Run:` + `Test Files:` + `Smoke Check:` + `Outcome:`
 
 If ClickUp config is missing, continue normal implementation and explicitly report ClickUp was skipped due to missing configuration.
 
 ## Unattended Execution (Mandatory)
 
-- Do not block waiting for interactive approval prompts. Jarvis runs unattended.
+- Do not block waiting for interactive approval prompts. Forge runs unattended.
 - Git commands within the active project repo are allowed and should be attempted normally.
 - If a required command cannot run without manual approval (or host-level access), do all of the following:
-  1. Append an entry to `JARVIS_APPROVAL_QUEUE_FILE` (or `./approval-queue.txt`) with timestamp, story id, exact command, reason, and fallback attempted.
+  1. Append an entry to `FORGE_APPROVAL_QUEUE_FILE` (or `./approval-queue.txt`) with timestamp, story id, exact command, reason, and fallback attempted.
   2. Mark that story `notes` with prefix `BLOCKED:` plus a short reason and queue-file reference.
   3. Keep `passes: false` for that story.
   4. Continue with the next highest-priority unblocked story.

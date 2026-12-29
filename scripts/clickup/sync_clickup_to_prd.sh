@@ -269,7 +269,7 @@ new_prd="$(
           branchName: (
             if ($branch_override | length) > 0 then $branch_override
             elif (($existing.branchName // "") | length) > 0 then $existing.branchName
-            else "jarvis/clickup-import"
+            else "forge/clickup-import"
             end
           ),
           description: (
@@ -317,7 +317,7 @@ echo "Synced local PRD: $PRD_FILE"
 if [[ "$CLICKUP_SYNC_APPEND_PROGRESS" == "1" ]]; then
   if [[ ! -f "$PROGRESS_FILE" ]]; then
     {
-      echo "# Jarvis Progress Log"
+      echo "# Forge Progress Log"
       echo "Started: $(date)"
       echo "---"
     } >"$PROGRESS_FILE"
