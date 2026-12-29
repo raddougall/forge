@@ -4,6 +4,11 @@
 
 set -e
 
+# Enter before legacy auth/config sync, preflights and cloud tool selection.
+if [ "${1:-}" = local ]; then
+  shift
+  exec python3 -I "$(dirname "$0")/gerald.py" "$@"
+fi
 MAX_ITERATIONS=${1:-10}
 AGENT=${JARVIS_AGENT:-${RALPH_AGENT:-amp}}
 AMP_FLAGS=${JARVIS_AMP_FLAGS:-${RALPH_AMP_FLAGS:---dangerously-allow-all}}
