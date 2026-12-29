@@ -1,0 +1,26 @@
+name: Forge CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  merge_group:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Forge regression and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Run offline launcher checks
+        run: bash scripts/test-forge.sh
+      - name: Build flowchart
+        working-directory: flowchart
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm run build
