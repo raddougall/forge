@@ -407,3 +407,5 @@ Review recent failures from Jarvis core:
 
 - [Geoffrey Huntley's Ralph article](https://ghuntley.com/ralph/)
 - [Amp documentation](https://ampcode.com/manual)
+
+For the private Mini, use [Gerald local coding](LOCAL.md).

@@ -77,3 +77,5 @@ npm run dev
 - Branch-based policy: non-main completions should remain `testing` for manual verification; automatic `deployed` transitions are optional and main-only (`JARVIS_CLICKUP_AUTO_DEPLOY_ON_MAIN=1`).
 - Default main-branch completion should stop at `done` during local/dev phases (not `deployed`) unless explicitly opted into auto-deploy transitions.
 - Approval-gated commands should be queued in `approval-queue.txt`, blocked stories marked with `BLOCKED:` in `prd.json` notes, and iterations should continue with remaining unblocked stories.
+
+Gerald uses the explicit local entry point before legacy bootstrapping. Run python3 -B -m unittest test_gerald and use bash smoke-local.sh only for an authorised idle Mini test. Never fall back to a cloud tool.
