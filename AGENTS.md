@@ -77,3 +77,5 @@ npm run dev
 - Branch-based policy: non-main completions should remain `testing` for manual verification; automatic `deployed` transitions are optional and main-only (`FORGE_CLICKUP_AUTO_DEPLOY_ON_MAIN=1`).
 - Default main-branch completion should stop at `done` during local/dev phases (not `deployed`) unless explicitly opted into auto-deploy transitions.
 - Approval-gated commands should be queued in `approval-queue.txt`, blocked stories marked with `BLOCKED:` in `prd.json` notes, and iterations should continue with remaining unblocked stories.
+
+- Keep the required Forge regression and build job on every main pull request. Run bash scripts/test-forge.sh and the locked flowchart build without live model or ClickUp credentials.
